@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # Chemins (avec échappement des espaces)
-EXTERNAL_DISK_PATH="<racine_ext>/<path_ext>"
-FALLBACK_PATH="<racine_int>/dev/vscodium/default_codium"
-EXTENSIONS_DIR="<racine_int>/dev/vscodium/extensions"
-USER_DATA_DIR="<racine_int>/dev/vscodium/.config/VSCodium"
+EXTERNAL_DISK_PATH="<montage_ext>/<chemin_ext>"
+FALLBACK_PATH="<montage_int>/dev/vscodium/default_codium"
+EXTENSIONS_DIR="<montage_int>/dev/vscodium/extensions"
+USER_DATA_DIR="<montage_int>/dev/vscodium/.config/VSCodium"
 
 # Vérifie si le disque externe est accessible ET en écriture
 if [ -d "$EXTERNAL_DISK_PATH" ] && [ -w "$EXTERNAL_DISK_PATH" ]; then

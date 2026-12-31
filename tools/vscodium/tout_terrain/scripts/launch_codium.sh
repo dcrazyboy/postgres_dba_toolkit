@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Chemin vers le disque externe
-EXTERNAL_DISK_PATH="<racine_ext>/<path_ext>"
+EXTERNAL_DISK_PATH="<montage_ext>/<chemin_ext>"
 
 # Chemin de repli si le disque externe n'est pas disponible
 FALLBACK_PATH="$HOME/default_codium"

@@ -4,15 +4,15 @@ Comme tout ici, j'ai travaillé avec Le Matou 🐱 (AKA : Lechat - Mistral AI) e
 Ce dossier contient une proposition de solution que j'utilise et j'espère KISS (enfin pourr moi çà l'est). Vous pouvez l'utiliser tel quel ou vous en inspirer au choix
 # Sommaire <!-- omit in toc -->
 
-1. [🤔 L'idée](#-lidée)
-1. [🔀 **Quel mode choisir ?**](#-quel-mode-choisir-)
-   1. [📋 **Prérequis communs**](#-prérequis-communs)
-   1. [🛠️ Extensions Communes](#️-extensions-communes)
-1. [🔧 Convention de nommage](#-convention-de-nommage)
-1. [🖼️ Vue d'ensemble](#️-vue-densemble)
-   1. [📁  Structure de la partie externe.](#--structure-de-la-partie-externe)
-1. [🚀 Prêt à vous lancer ?](#-prêt-à-vous-lancer-)
-1. [📌 Notes complémentaires](#-notes-complémentaires)
+- [🤔 L'idée](#-lidée)
+- [🔀 **Quel mode choisir ?**](#-quel-mode-choisir-)
+  - [📋 **Prérequis communs**](#-prérequis-communs)
+  - [🛠️ Extensions Communes](#️-extensions-communes)
+- [🔧 Convention de nommage](#-convention-de-nommage)
+- [🖼️ Vue d'ensemble](#️-vue-densemble)
+  - [📁  Structure de la partie externe.](#--structure-de-la-partie-externe)
+- [🚀 Prêt à vous lancer ?](#-prêt-à-vous-lancer-)
+- [📌 Notes complémentaires](#-notes-complémentaires)
 
 
 
@@ -49,7 +49,8 @@ Un outils logiciel de développement ici VSCode (officiel) ou codium (version li
 ### 🛠️ Extensions Communes
 Toutes les configurations incluent ces extensions de base :
 - **:emojisense:** : Pour ajouter des icônes sympas dans les markdown (au moin ici)
-- **GitLens** : Superpouvoirs Git (historique, blame, etc.).
+- **Material Icon Theme** : icônes par type de fichier — l'arbre devient lisible d'un coup d'œil ( .sh/.md/.json/.toml reconnaissables ).
+- **Mistral Vibe** : l'agent de code IA de Mistral ( `mistralai.mistral-vibe-code` ) — le chaton dans Codium 😺
 - **macros** : permet de rajoute des macro a Codium
 - **Markdown All in One** : Édition avancée de Markdown.
 - **Project MAnager** : Basculer entre les workspaces en 1 clic.
@@ -57,13 +58,15 @@ Toutes les configurations incluent ces extensions de base :
 
 ## 🔧 Convention de nommage
 Dans ce document j'emploierai **Codium** pour désigne une installation officielle ou libre de VSCode
-- < **racine_ext** > : Point de montage Linux ou Racine Windows de l'installation privée
-  - exemple : `/mnt/usb_drive`
-- < **racine_int** > : Point de montage Linux *$HOME** ou Racine Windows de l'installation du dossier de travail par défaut
+- < **montage_ext** > : point de montage **COMPLET** du disque externe, **insécable** — on substitue TOUT, d'un bloc, sans chercher de frontière
+  - exemple : `/run/media/<user>/My Passport` ( chemin généré par l'auto-mount, espace comprise )
+  - le retrouver : `findmnt -no TARGET /run/media/$USER/*` ou `lsblk -f` — on ne devine pas, on requête
+  - ⚠️ espace dans le montage : dans un fichier **JSON** l'espace se note telle quelle ( rien à échapper, jamais `My\ Passport` ) ; dans une **commande shell** le chemin se quote ( `"/run/media/<user>/My Passport"` ). Deux mondes, deux réflexes.
+- < **montage_int** > : Point de montage Linux *$HOME** ou Racine Windows de l'installation du dossier de travail par défaut
   - exemple : `~` ou `$HOME` 
-- < **path_ext** > : chemin d'installation de l'organisation externe
+- < **chemin_ext** > : chemin d'installation de l'organisation externe
   - exemple : `prof\codium`
-- < **path_int** > : chemin d'installation de l'organisation interne par défaut
+- < **chemin_int** > : chemin d'installation de l'organisation interne par défaut
   - exemple : `default_codium`
 - < **repo_priv** > : dossier contenant le repos git associe au repos privé de github
   - exemple : `perso` ou votre username
@@ -75,19 +78,19 @@ Dans ce document j'emploierai **Codium** pour désigne une installation officiel
 Vous avez donc une configuration **hybride** pour VSCodium, optimisée pour :
 - **Travailler sur plusieurs projets Git** en isolation, un par < **repos_piv** >.
 - **Basculer facilement** entre un contexte global et des workspaces dédiés.
-- **Partager des fichiers** entre repository (ex: SQL, scripts, docs, ...) en vous plaçant sur < **racine_ext** >< **path_ext** > avant de vous remettre en mode isolé.
+- **Partager des fichiers** entre repository (ex: SQL, scripts, docs, ...) en vous plaçant sur < **montage_ext** >< **chemin_ext** > avant de vous remettre en mode isolé.
 ---
 
 ## 🖼️ Vue d'ensemble
 ### 📁  Structure de la partie externe.
 ```
-<racine_ext>/
-  └── <path_ext>/
+<montage_ext>/
+  └── <chemin_ext>/
         ├── <repo_priv>/        # 🔒 Projet privé (GitHub privé)
         |      └── <repo_priv>.code-workspace
         ├── <repo_col>/         # 🔏 Projet collaboratif (GitHub privé/public)
         |      └── <repo_col>.code-workspace
-        ├── <repo_pub/          # 🗺️ Projet public (GitHub public)
+        ├── <repo_pub>/          # 🗺️ Projet public (GitHub public)
         |      └── <repo_pub>.code-workspace
         └── README.md           # Ce fichier
 ```
@@ -100,8 +103,8 @@ Vous avez donc une configuration **hybride** pour VSCodium, optimisée pour :
 ⚠️ **Pour votre sécurité avant de vous faire 🔫**, une ou deux recommendations pour la route : 
 - Pour faciliter la personnalisation, utilisez des variables d'environnement :
 ```bash
-export RACINE_EXT="/mnt/usb_drive"
-export PATH_EXT="prof/vscodium"
+export MONTAGE_EXT="/mnt/usb_drive"
+export CHEMIN_EXT="prof/vscodium"
 ```
 - Sauvegardez vos clés SSH et tokens GitHub en lieu sûr. (par exemple dans un coffre fort informatique (Keepass, Bitwarden,...) ou réel)
 - Si vous emmenez votre disque ou clef usb a l’extérieur, envisagez une solution de cryptage (ex : LUCKS sous Linux)
@@ -109,7 +112,7 @@ export PATH_EXT="prof/vscodium"
 
 Désolé, je n'ai que la version non automatisée à proposer pour le moment mais même un 🧔 léger devrait s'en sortir ...
 
-Ah ! j'oubliais, comme tout projet il évolue et avec le temps je me suis rendu compte que tout le monde n'avait pas des PC en veux-tu en voila. Je me suis demander s'il etait possible d'utiliser cette base pour un PC multi-système et que la < **racine_int** > soit partageable entre les différents systèmes installés.
+Ah ! j'oubliais, comme tout projet il évolue et avec le temps je me suis rendu compte que tout le monde n'avait pas des PC en veux-tu en voila. Je me suis demander s'il etait possible d'utiliser cette base pour un PC multi-système et que la < **montage_int** > soit partageable entre les différents systèmes installés.
 
 **La réponse est  : OUI**
 

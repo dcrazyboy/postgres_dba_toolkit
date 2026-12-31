@@ -7,16 +7,16 @@ flag_git=true
 flag_distro=true
 flag_codium=true
 flag_github=true
-LIST_EXTENSIONS=("bierner.emojisense" "eamodio.gitlens" "alefragnani.project-manager" "yzhang.markdown-all-in-one" "timonwong.shellcheck")
+LIST_EXTENSIONS=("bierner.emojisense" "mistralai.mistral-vibe-code" "pkief.material-icon-theme" "alefragnani.project-manager" "yzhang.markdown-all-in-one" "timonwong.shellcheck")
 ID=
-RACINE_EXT=
+MONTAGE_EXT=
 # =============================================
 # EN-TÊTE
 # =============================================
 echo "🔍 Script de validation pour VSCodium (Linux/WSL)"
 echo "   Vérifie les prérequis pour une installation manuelle."
 echo "   Auteur : D. Crazyboy"
-echo "   Version : 1.1.0"
+echo "   Version : 1.3.0"
 echo ""
 
 # Vérification de curl 
@@ -29,10 +29,11 @@ fi
 # SECTION 1 : Validation du disque externe
 # =============================================
 echo "📌 [1/5] Vérification du disque externe..."
-RACINE_EXT=$1  
+MONTAGE_EXT=$1  
+EXTENSIONS_DIR=$2  # optionnel : dossier d'extensions ( multisys : <montage_int>/dev/vscodium/extensions ) — par defaut : profil standard
 
-if [ ! -d "$RACINE_EXT" ]; then
-  echo "❌ Erreur : Le disque externe (${RACINE_EXT}) n'est pas monté."
+if [ ! -d "$MONTAGE_EXT" ]; then
+  echo "❌ Erreur : Le disque externe (${MONTAGE_EXT}) n'est pas monté."
   echo "   Solutions :"
   echo "   - Branchez votre disque externe."
   echo "   - Sous WSL, utilisez /mnt/<lettre> (ex: /mnt/d pour D:)."
@@ -40,12 +41,16 @@ if [ ! -d "$RACINE_EXT" ]; then
   flag_disk=false
 fi
 
-if [ ! -w "$RACINE_EXT" ]; then
-  echo "❌ Erreur : Pas de permissions en écriture sur ${RACINE_EXT}."
+if [ ! -w "$MONTAGE_EXT" ]; then
+  echo "❌ Erreur : Pas de permissions en écriture sur ${MONTAGE_EXT}."
   echo "   Solutions :"
-  echo "   - Utilisez : sudo chmod u+rwx ${RACINE_EXT}"
-  echo "   - Ou : sudo chown $USER:$USER ${RACINE_EXT}"
+  echo "   - Filesystem Linux : sudo chown $USER:$USER ${MONTAGE_EXT}"
+  echo "   - Filesystem FAT/NTFS/exFAT : les permissions se règlent aux OPTIONS DE MONTAGE ( uid, umask ) — chmod/chown n'y ont pas d'effet"
   flag_disk=false
+fi
+
+if [ "$flag_disk" = true ] ; then
+  echo "✅ Disque externe : monté et accessible en écriture (${MONTAGE_EXT})"
 fi
 
 # =============================================
@@ -112,7 +117,7 @@ fi
 # =============================================
 echo -e "\n📌 [4/5] Vérification de l'accès à GitHub (facultatif)..."
 
-if flag_github ; then # on ne fait le test que si le test curl en entete est validé
+if [ "$flag_github" = true ] ; then # on ne fait le test que si le test curl en entete est validé
   # Test de connexion à GitHub (sans bloquer le script)
   if curl --output /dev/null --silent --head --fail "https://github.com"; then
       echo "✅ Accès à GitHub : OK (facultatif pour les fichiers de configuration)."
@@ -143,11 +148,18 @@ if ! command -v codium &> /dev/null; then
     flag_codium=false
 else
     echo "✅ VSCodium est installé : $(codium --version | head -n 1)"
+    echo "   Dossier d'extensions vérifié : ${EXTENSIONS_DIR:-profil par défaut}"
 
     # Vérification des extensions
+    EXT_ARGS=()
+    EXT_HINT=""
+    if [ -n "$EXTENSIONS_DIR" ]; then
+        EXT_ARGS=(--extensions-dir "$EXTENSIONS_DIR")
+        EXT_HINT=" --extensions-dir \"$EXTENSIONS_DIR\""
+    fi
     MISSING_EXTENSIONS=()
     for ext in "${LIST_EXTENSIONS[@]}"; do
-        if ! codium --list-extensions | grep -q "$ext"; then
+        if ! codium --list-extensions "${EXT_ARGS[@]}" | grep -qxF "$ext"; then
             MISSING_EXTENSIONS+=("$ext")
         fi
     done
@@ -156,7 +168,7 @@ else
         echo "⚠️ Extensions manquantes : "
         echo "   Solution : Installez-les avec :"
         for ext in "${MISSING_EXTENSIONS[@]}"; do
-            echo "   codium --install-extension $ext"
+            echo "   codium --install-extension $ext$EXT_HINT"
         done
     else
         echo "✅ Toutes les extensions sont installées."
@@ -167,27 +179,27 @@ fi
 # RÉSUMÉ
 # =============================================
 echo -e "\n📋 Résumé des vérifications :"
-if $flag_disk ; then
-  echo "   ✅ Disque externe : OK (${RACINE_EXT})"
+if [ "$flag_disk" = true ] ; then
+  echo "   ✅ Disque externe : OK (${MONTAGE_EXT})"
 else
-  echo "   ❌ Disque externe : KO (${RACINE_EXT})"
+  echo "   ❌ Disque externe : KO (${MONTAGE_EXT})"
 fi
-if $flag_git ; then
+if [ "$flag_git" = true ] ; then
   echo "   ✅ Git : OK ($(git --version | head -n 1))"
 else
   echo "   ❌ Git : KO ($(git --version | head -n 1))"
 fi
-if $flag_distro ; then
+if [ "$flag_distro" = true ] ; then
   echo "   ✅ Distro : OK (${ID})"
 else
   echo "   ❌ Distro : non prevue ou inconnue"
 fi
-if $flag_codium ; then
+if [ "$flag_codium" = true ] ; then
     echo "   ✅ VSCodium : Installé"
 else
     echo "   ❌ VSCodium : Non installé"
 fi
-if $flag_github ; then
+if [ "$flag_github" = true ] ; then
     echo "   ✅ GitHub : Accessible"
 else
     echo "   ⚠️ GitHub : Inaccessible (facultatif)"

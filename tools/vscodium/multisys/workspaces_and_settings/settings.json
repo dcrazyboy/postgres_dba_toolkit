@@ -30,11 +30,9 @@
   "git.enableSmartCommit": true,
   "git.confirmSync": false,
   "git.ignoreMissingGitWarning": true,
-  // GitLens
-  "gitlens.codeLens.enabled": true,
-  "gitlens.currentLine.enabled": true,
-  "gitlens.hovers.currentLine.over": "line",
-  "gitlens.hovers.enabled": true,
+  "git.autofetch": true,          // badge = radar : le distant est lu en continu (jamais de pull auto, le geste fetch+rebase reste manuel et commandement du duo)
+  // Assistant IA — domaines de confiance du panneau ( remplacer par ceux de votre agent, ou supprimer la ligne entière )
+  "workbench.trustedDomains": ["<domaine_console_ia>", "<domaine_ia>"],
   // Markdown
   "markdown.preview.fontSize": 14,
   "markdown.preview.fontFamily": "'Fira Code'",
@@ -47,7 +45,6 @@
   "markdown.extension.orderedList.marker": "one",
   // suppressiondes permalink ajoute dans le code afficher
   "markdown.extension.toc.permalink": false,
-  "markdown.extension.toc.updateOnSave": true,
   // Prévisualisation
   "markdown.extension.preview.autoShowPreviewToSide": true,
   // Autres paramètres utiles
@@ -55,17 +52,17 @@
   // Project Manager
   "projectManager.sortList": "Name",
   "projectManager.autoDetect.included": [
-    "/<racine_ext>/<path_ext>/<repo_priv>",
-    "/<racine_ext>/<path_ext>/<repo_col>",
-    "/<racine_ext>/<path_ext>/<repo_pub>"
+    "/<montage_ext>/<chemin_ext>/<repo_priv>",
+    "/<montage_ext>/<chemin_ext>/<repo_col>",
+    "/<montage_ext>/<chemin_ext>/<repo_pub>"
   ],
-"projectManager.autoDetect.excluded": [
+  "projectManager.autoDetect.excluded": [
     "**/node_modules",
     "**/.git"
   ],
   "projectManager.git.baseFolders": [
-    "/<racine_ext>/<path_ext>/",
-    "/<racine_int>/dev/vscodium"
+    "/<montage_ext>/<chemin_ext>/",
+    "/<montage_int>/dev/vscodium"
   ],
   // ShellCheck
   "shellcheck.ignorePatterns": {

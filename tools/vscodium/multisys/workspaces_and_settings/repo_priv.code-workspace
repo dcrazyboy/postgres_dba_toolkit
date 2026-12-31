@@ -5,14 +5,13 @@
     }
   ],
   "settings": {
-    "git.openRepositoryInParentFolders": "never",
-    "gitlens.codeLens.enabled": true,
+    "git.openRepositoryInParentFolders": "always", // voir les repos des sous-dossiers du workspace (lecon premier contact)
     "editor.formatOnSave": true
   },
   "extensions": {
     "recommendations": [
       "timonwong.shellcheck",
-      "eamodio.gitlens",
+      "mistralai.mistral-vibe-code",
       "alefragnani.project-manager",
       "bierner.emojisense",
       "yzane.markdown-all-in-one"
